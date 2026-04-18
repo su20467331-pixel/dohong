@@ -1,0 +1,28 @@
+#include <stdio.h>
+
+typedef struct score {
+    int c;
+    int python;
+    double average;
+} SCORE;
+
+struct student {
+    int no;
+    SCORE s;
+};
+
+int main() {
+    struct student stu;
+    struct student *p = &stu;
+
+    p->no = 20210813;
+    p->s.c = 95;
+    p->s.python = 90;
+    p->s.average = (p->s.c + p->s.python) / 2.0;
+
+    printf("학번 : %d\n", p->no);
+    printf("C 언어 : %d, Python 언어 : %d\n", p->s.c, p->s.python);
+    printf("평균 점수 : %.2f\n", p->s.average);
+
+    return 0;
+}
